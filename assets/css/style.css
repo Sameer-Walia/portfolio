@@ -1864,7 +1864,13 @@ textarea.form-input::-webkit-resizer {
 
   /* portfolio and blog grid */
 
-  .project-list,
+  .project-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 100%;
+  }
+
   .blog-posts-list {
     grid-template-columns: 1fr 1fr;
   }
@@ -1886,7 +1892,25 @@ textarea.form-input::-webkit-resizer {
 
 }
 
+@media (min-width: 768px) {
+  .project-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    width: 100%;
+  }
 
+  .project-item {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .project-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
 
 
 
@@ -2000,6 +2024,7 @@ textarea.form-input::-webkit-resizer {
 
   .project-list {
     grid-template-columns: repeat(2, 1fr);
+    width: max-content;
   }
 
 
@@ -2015,7 +2040,25 @@ textarea.form-input::-webkit-resizer {
 }
 
 
+/* Mobile - 425px and below */
+@media (max-width: 426px) {
+  .project-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 25px;
+  }
 
+  .project-item {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .project-item img {
+    width: 100%;
+    height: auto;
+  }
+}
 
 
 /**
