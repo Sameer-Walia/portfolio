@@ -28,15 +28,18 @@ const modalTitle = document.querySelector("[data-modal-title]");
 const modalText = document.querySelector("[data-modal-text]");
 
 // modal toggle function
-const testimonialsModalFunc = function () {
+const testimonialsModalFunc = function ()
+{
   modalContainer.classList.toggle("active");
   overlay.classList.toggle("active");
 }
 
 // add click event to all modal items
-for (let i = 0; i < testimonialsItem.length; i++) {
+for (let i = 0; i < testimonialsItem.length; i++)
+{
 
-  testimonialsItem[i].addEventListener("click", function () {
+  testimonialsItem[i].addEventListener("click", function ()
+  {
 
     modalImg.src = this.querySelector("[data-testimonials-avatar]").src;
     modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
@@ -64,8 +67,10 @@ const filterBtn = document.querySelectorAll("[data-filter-btn]");
 select.addEventListener("click", function () { elementToggleFunc(this); });
 
 // add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
+for (let i = 0; i < selectItems.length; i++)
+{
+  selectItems[i].addEventListener("click", function ()
+  {
 
     let selectedValue = this.innerText.toLowerCase();
     selectValue.innerText = this.innerText;
@@ -78,15 +83,20 @@ for (let i = 0; i < selectItems.length; i++) {
 // filter variables
 const filterItems = document.querySelectorAll("[data-filter-item]");
 
-const filterFunc = function (selectedValue) {
+const filterFunc = function (selectedValue)
+{
 
-  for (let i = 0; i < filterItems.length; i++) {
+  for (let i = 0; i < filterItems.length; i++)
+  {
 
-    if (selectedValue === "all") {
+    if (selectedValue === "all")
+    {
       filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
+    } else if (selectedValue === filterItems[i].dataset.category)
+    {
       filterItems[i].classList.add("active");
-    } else {
+    } else
+    {
       filterItems[i].classList.remove("active");
     }
 
@@ -97,9 +107,11 @@ const filterFunc = function (selectedValue) {
 // add event in all filter button items for large screen
 let lastClickedBtn = filterBtn[0];
 
-for (let i = 0; i < filterBtn.length; i++) {
+for (let i = 0; i < filterBtn.length; i++)
+{
 
-  filterBtn[i].addEventListener("click", function () {
+  filterBtn[i].addEventListener("click", function ()
+  {
 
     let selectedValue = this.innerText.toLowerCase();
     selectValue.innerText = this.innerText;
@@ -121,13 +133,17 @@ const formInputs = document.querySelectorAll("[data-form-input]");
 const formBtn = document.querySelector("[data-form-btn]");
 
 // add event to all form input field
-for (let i = 0; i < formInputs.length; i++) {
-  formInputs[i].addEventListener("input", function () {
+for (let i = 0; i < formInputs.length; i++)
+{
+  formInputs[i].addEventListener("input", function ()
+  {
 
     // check form validation
-    if (form.checkValidity()) {
+    if (form.checkValidity())
+    {
       formBtn.removeAttribute("disabled");
-    } else {
+    } else
+    {
       formBtn.setAttribute("disabled", "");
     }
 
@@ -137,23 +153,61 @@ for (let i = 0; i < formInputs.length; i++) {
 
 
 // page navigation variables
+// const navigationLinks = document.querySelectorAll("[data-nav-link]");
+// const pages = document.querySelectorAll("[data-page]");
+
+// // add event to all nav link
+// for (let i = 0; i < navigationLinks.length; i++) {
+//   navigationLinks[i].addEventListener("click", function () {
+
+//     for (let i = 0; i < pages.length; i++) {
+//       if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
+//         pages[i].classList.add("active");
+//         navigationLinks[i].classList.add("active");
+//         window.scrollTo(0, 0);
+//       } else {
+//         pages[i].classList.remove("active");
+//         navigationLinks[i].classList.remove("active");
+//       }
+//     }
+
+//   });
+// }
+
+// page navigation variables
 const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
 
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
+// add event to all nav links
+for (let i = 0; i < navigationLinks.length; i++)
+{
+  navigationLinks[i].addEventListener("click", function ()
+  {
 
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
+    const clickedPage = this.innerHTML.trim().toLowerCase();
+
+    for (let j = 0; j < pages.length; j++)
+    {
+
+      const pageName = pages[j].dataset.page;
+
+      // Projects button opens portfolio page
+      if (
+        clickedPage === pageName ||
+        (clickedPage === "live projects" && pageName === "portfolio")
+      )
+      {
+        pages[j].classList.add("active");
         navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[i].classList.remove("active");
+      } else
+      {
+        pages[j].classList.remove("active");
         navigationLinks[i].classList.remove("active");
       }
+
     }
+
+    window.scrollTo(0, 0);
 
   });
 }
